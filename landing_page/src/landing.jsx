@@ -45,6 +45,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+
   const handleExplore = () => {
     if (typeof window !== 'undefined' && !showExploreApp) {
       window.history.pushState({ cavtApp: 'explore' }, '', '#explore');
@@ -54,10 +55,7 @@ export default function App() {
   };
 
   const handleBackToLanding = () => {
-    if (
-      typeof window !== 'undefined' &&
-      (window.history.state?.cavtApp === 'explore' || window.history.state?.cavtApp === 'path')
-    ) {
+    if (typeof window !== 'undefined' && (window.history.state?.cavtApp === 'explore' || window.history.state?.cavtApp === 'path')) {
       window.history.back();
       return;
     }
@@ -127,7 +125,7 @@ export default function App() {
 
           <div className="button-group">
             <button className="btn-primary" onClick={handleExplore}>
-              استكشف البرنامج 
+              اكتشف المسار
             </button>
             <button className="btn-secondary" onClick={handleApply}>
               أعرف مساري المهني 
